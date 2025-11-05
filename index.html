@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shahnawz Secret Agent Msg</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .header .subtitle {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.9);
+            font-weight: 300;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: white;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .badge.orange {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 3px solid #ddd;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            transition: all 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(56, 239, 125, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            animation: fadeIn 0.5s;
+        }
+
+        .result-box.blue {
+            background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+        }
+
+        .result-header {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .emoji-output {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.8rem;
+            line-height: 1.6;
+            word-break: break-all;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .text-output {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .instructions {
+            background: white;
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .instructions h3 {
+            text-align: center;
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+        }
+
+        .instructions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .instruction-card {
+            background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .instruction-card.pink {
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+        }
+
+        .instruction-card h4 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .instruction-card ol {
+            padding-left: 20px;
+        }
+
+        .instruction-card li {
+            margin: 10px 0;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .instructions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🕵️ SHAHNAWZ SECRET AGENT MSG 🔐</h1>
+            <p class="subtitle">Apne dost ko secret message bhejo emoji ke through! 🤫</p>
+        </div>
+
+        <div class="main-grid">
+            <!-- TEXT TO EMOJI SECTION -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="badge">📝 Text → 😀 Emoji</span>
+                </div>
+
+                <label>Apna Secret Message Likho:</label>
+                <textarea id="textInput" rows="5" placeholder="जैसे: Hi kya hal hai, Kal milte hain, etc..."></textarea>
+
+                <button class="btn btn-primary" onclick="convertTextToEmoji()">
+                    <span>Convert करो</span> <span>→</span>
+                </button>
+
+                <div id="emojiResult"></div>
+            </div>
+
+            <!-- EMOJI TO TEXT SECTION -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="badge orange">😀 Emoji → 📝 Text</span>
+                </div>
+
+                <label>Emoji Code Paste Karo:</label>
+                <textarea id="emojiInput" rows="5" placeholder="Dost se mila emoji code yahan paste karo..."></textarea>
+
+                <button class="btn btn-secondary" onclick="convertEmojiToText()">
+                    <span>Decode करो</span> <span>→</span>
+                </button>
+
+                <div id="textResult"></div>
+            </div>
+        </div>
+
+        <!-- INSTRUCTIONS -->
+        <div class="instructions">
+            <h3>📖 Kaise Use Karein?</h3>
+            <div class="instructions-grid">
+                <div class="instruction-card">
+                    <h4>📤 Message Bhejne ke liye:</h4>
+                    <ol>
+                        <li>1️⃣ Left side mein apna message likho</li>
+                        <li>2️⃣ "Convert करो" button dabao</li>
+                        <li>3️⃣ Random emoji code generate hoga</li>
+                        <li>4️⃣ "Copy" button se emoji code copy karo</li>
+                        <li>5️⃣ Apne dost ko emoji code bhejo (WhatsApp, SMS, etc)</li>
+                    </ol>
+                </div>
+                <div class="instruction-card pink">
+                    <h4>📥 Message Padhne ke liye:</h4>
+                    <ol>
+                        <li>1️⃣ Dost se emoji code receive karo</li>
+                        <li>2️⃣ Right side mein emoji code paste karo</li>
+                        <li>3️⃣ "Decode करो" button dabao</li>
+                        <li>4️⃣ Original secret message dekho! 🎉</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const allEmojis = ['😀','😃','😄','😁','😆','😅','🤣','😂','🙂','🙃','😉','😊','😇','🥰','😍','🤩','😘','😗','😚','😙','🥲','😋','😛','😜','🤪','😝','🤑','🤗','🤭','🤫','🤔','🤐','🤨','😐','😑','😶','😏','😒','🙄','😬','😮','😯','😲','😳','🥺','😦','😧','😨','😰','😥','😢','😭','😱','😖','😣','😞','😓','😩','😫','🥱','😤','😡','😠','🤬','😈','👿','💀','☠️','💩','🤡','👹','👺','👻','👽','👾','🤖','😺','😸','😹','😻','😼','😽','🙀','😿','😾','🙈','🙉','🙊','💋','💌','💘','💝','💖','💗','💓','💞','💕','💟','❣️','💔','❤️','🧡','💛','💚','💙','💜','🤎','🖤','🤍','💯','💢','💥','💫','💦','💨','🕳️','💣','💬','👁️','🗨️','🗯️','💭','💤','👋','🤚','🖐️','✋','🖖','👌','🤌','🤏','✌️','🤞','🤟','🤘','🤙','👈','👉','👆','🖕','👇','☝️','👍','👎','✊','👊','🤛','🤜','👏','🙌','👐','🤲','🤝','🙏','✍️','💅','🤳','💪','🦾','🦿','🦵','🦶','👂','🦻','👃','🧠','🫀','🫁','🦷','🦴','👀','👁️','👅','👄','💋','🩸','🌈','🔥','✨','⭐','🌟','💫','⚡','☄️','💥','🎯','🎪','🎨','🎬','🎤','🎧','🎼','🎹','🥁','🎷','🎺','🎸','🪕','🎻','🎲','♟️','🎯','🎳','🎮','🎰','🧩','🚀','🛸','🌍','🌎','🌏','🌐','🗺️','🧭','🏔️','⛰️','🌋','🗻','🏕️','🏖️','🏜️','🏝️','🏞️','🏟️','🏛️','🏗️','🧱','🪨','🪵','🛖','🏘️','🏚️','🏠','🏡','🏢','🏣','🏤','🏥','🏦','🏨','🏩','🏪','🏫','🏬','🏭','🏯','🏰','💒','🗼','🗽','⛪','🕌','🛕','🕍','⛩️','🕋'];
+
+        function textToEmojiCode(text) {
+            const encoded = btoa(encodeURIComponent(text));
+            let emojiCode = '';
+            
+            for (let i = 0; i < encoded.length; i++) {
+                const charCode = encoded.charCodeAt(i);
+                const emojiIndex = charCode % allEmojis.length;
+                emojiCode += allEmojis[emojiIndex];
+            }
+            
+            return emojiCode;
+        }
+
+        function saveToStorage(text, emoji) {
+            try {
+                const timestamp = Date.now();
+                const data = {
+                    text: text,
+                    emoji: emoji,
+                    timestamp: timestamp
+                };
+                localStorage.setItem('msg_' + timestamp, JSON.stringify(data));
+            } catch (e) {
+                console.log('Storage error:', e);
+            }
+        }
+
+        function findTextFromEmoji(emojiCode) {
+            try {
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (key && key.startsWith('msg_')) {
+                        const data = JSON.parse(localStorage.getItem(key));
+                        if (data.emoji === emojiCode) {
+                            return data.text;
+                        }
+                    }
+                }
+            } catch (e) {
+                console.log('Search error:', e);
+            }
+            return null;
+        }
+
+        function convertTextToEmoji() {
+            const textInput = document.getElementById('textInput').value;
+            
+            if (!textInput.trim()) {
+                alert('Pehle kuch text likho!');
+                return;
+            }
+
+            const emojiCode = textToEmojiCode(textInput);
+            saveToStorage(textInput, emojiCode);
+
+            const resultDiv = document.getElementById('emojiResult');
+            resultDiv.innerHTML = `
+                <div class="result-box">
+                    <div class="result-header">✨ Generated Emoji Code:</div>
+                    <div class="emoji-output">${emojiCode}</div>
+                    <button class="btn btn-success" onclick="copyEmoji('${emojiCode}')">
+                        <span>📋 Copy करके Dost को Bhejo</span>
+                    </button>
+                </div>
+            `;
+        }
+
+        function convertEmojiToText() {
+            const emojiInput = document.getElementById('emojiInput').value.trim();
+            
+            if (!emojiInput) {
+                alert('Pehle emoji paste karo!');
+                return;
+            }
+
+            const foundText = findTextFromEmoji(emojiInput);
+            const resultDiv = document.getElementById('textResult');
+
+            if (foundText) {
+                resultDiv.innerHTML = `
+                    <div class="result-box blue">
+                        <div class="result-header">🔓 Secret Message:</div>
+                        <div class="text-output">${foundText}</div>
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = `
+                    <div class="result-box blue">
+                        <div class="result-header">❌ Error:</div>
+                        <div class="text-output">Ye emoji code galat hai ya database mein nahi mila!</div>
+                    </div>
+                `;
+            }
+        }
+
+        function copyEmoji(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('✅ Emoji code copy ho gaya! Ab apne dost ko bhejo!');
+            }).catch(err => {
+                alert('Copy nahi hua, manually select karke copy karo');
+            });
+        }
+    </script>
+</body>
+  </html>
